@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assertiveness — Interpersonal Effectiveness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text:       #1C1917;
+            --text-2:     #57534E;
+            --text-3:     #A8A29E;
+            --accent:     #C4564A;
+            --accent-bg:  #FBF0EE;
+            --cool:       #4A6FA0;
+            --cool-bg:    #ECF1F8;
+            --border:     #E7E5E4;
+            --bg:         #FAFAF7;
+            --surface:    #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--cool) 100%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ---- Header ---- */
+        .header { margin-bottom: 2.5rem; }
+        .header-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            font-weight: 400;
+        }
+
+        /* ---- Nav ---- */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav button {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-3);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav button:hover { color: var(--text-2); }
+        .nav button.active {
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---- Pages ---- */
+        .page { display: none; }
+        .page.active { display: block; animation: appear 0.25s ease; }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---- Typography ---- */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.5rem;
+        }
+        .section-label.warm { color: var(--accent); }
+        .section-label.cool { color: var(--cool); }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .body-text {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.8;
+        }
+        .body-text + .body-text { margin-top: 0.75rem; }
+        .body-text strong { color: var(--text); font-weight: 600; }
+
+        .timing {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-3);
+            float: right;
+            margin-top: 0.2rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        /* ---- Callout ---- */
+        .callout {
+            border-left: 3px solid var(--border);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+        .callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+        .callout .callout-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.4rem;
+        }
+        .callout.warm .callout-label { color: var(--accent); }
+        .callout.cool .callout-label { color: var(--cool); }
+        .callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+        .callout p strong { color: var(--text); }
+
+        /* ---- Steps ---- */
+        .steps { margin: 1.5rem 0; }
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-3);
+            flex-shrink: 0;
+            width: 1.5rem;
+            text-align: right;
+        }
+        .step-content { flex: 1; }
+        .step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+        /* ---- Accordion ---- */
+        .accordion { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .acc-item { border-bottom: 1px solid var(--border); }
+        .acc-item:last-child { border-bottom: none; }
+        .acc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            background: var(--surface);
+            transition: background 0.15s;
+            user-select: none;
+        }
+        .acc-header:hover { background: var(--bg); }
+        .acc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .acc-icon { font-size: 1.1rem; color: var(--text-3); transition: transform 0.2s; font-weight: 300; line-height: 1; }
+        .acc-item.open .acc-icon { transform: rotate(45deg); }
+        .acc-body { display: none; padding: 0 1.25rem 1.25rem; background: var(--surface); }
+        .acc-item.open .acc-body { display: block; }
+        .acc-body p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .acc-body p + p { margin-top: 0.75rem; }
+        .acc-body ul { list-style: none; margin-top: 0.5rem; }
+        .acc-body ul li {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.75;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .acc-body ul li::before {
+            content: '\00B7';
+            position: absolute;
+            left: 0;
+            color: var(--text-3);
+        }
+        .acc-body .aside {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-3);
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        /* ---- Letter blocks ---- */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        .letter-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .letter-card:hover { border-color: var(--accent); }
+        .letter-card.active { border-color: var(--accent); }
+        .letter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+        }
+        .letter-char {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            width: 2rem;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .letter-card.cool-card .letter-char { color: var(--cool); }
+        .letter-card.cool-card:hover { border-color: var(--cool); }
+        .letter-card.cool-card.active { border-color: var(--cool); }
+        .letter-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .letter-brief {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            margin-top: 0.1rem;
+        }
+        .letter-detail {
+            display: none;
+            padding: 1.25rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+        .letter-card.active .letter-detail { display: block; }
+        .letter-detail p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .letter-detail p + p { margin-top: 0.75rem; }
+        .letter-detail .aside {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-3);
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        /* ---- Scenario cards (practice) ---- */
+        .scenario-stack { margin: 1.5rem 0; }
+        .scenario-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+        .scenario-body {
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: var(--surface);
+        }
+        .scenario-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 0.75rem;
+        }
+        .scenario-tag.green { color: #3A7A4A; background: #EDF5EF; }
+        .scenario-tag.yellow { color: #8A6B20; background: #FBF5E4; }
+        .scenario-tag.red { color: var(--accent); background: var(--accent-bg); }
+        .scenario-text {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .scenario-reveal {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .scenario-reveal.show { display: block; }
+        .scenario-reveal p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .scenario-reveal p + p { margin-top: 0.75rem; }
+        .reveal-btn-row {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .reveal-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--surface);
+            color: var(--text-3);
+            transition: background 0.15s, color 0.15s;
+        }
+        .reveal-btn:hover { background: var(--bg); color: var(--text-2); }
+        .reveal-btn.revealed { color: var(--accent); background: var(--accent-bg); cursor: default; }
+
+        /* ---- Discussion ---- */
+        .questions { margin: 1.5rem 0; }
+        .question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .question:last-child { border-bottom: none; }
+        .question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+        .question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+        .question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+        /* ---- Check-in grid ---- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+        .option {
+            background: var(--surface);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .option:hover { background: var(--bg); }
+        .option.selected { background: var(--accent-bg); }
+        .option-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+        .option-desc {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            line-height: 1.5;
+        }
+
+        /* ---- Page nav ---- */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .page-nav button {
+            background: none; border: none; font-family: inherit;
+            font-size: 0.9rem; font-weight: 500; color: var(--accent);
+            cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+        }
+        .page-nav button:hover { opacity: 0.7; }
+        .page-nav .ghost { visibility: hidden; }
+
+        /* ---- Footer ---- */
+        .footer {
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+        }
+        .footer strong { color: var(--text-2); font-weight: 600; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .container { padding: 2rem 1.25rem 3rem; }
+            h1 { font-size: 1.8rem; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">DBT Skills &mdash; Adult Group</div>
+        <h1>Making Your Needs Audible</h1>
+        <p class="subtitle">Assertiveness skills for asking, refusing, and holding your ground without losing the relationship</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">DEAR MAN</button>
+        <button onclick="showPage(2, this)">GIVE &amp; FAST</button>
+        <button onclick="showPage(3, this)">Practice</button>
+        <button onclick="showPage(4, this)">Discussion</button>
+        <button onclick="showPage(5, this)">Closing</button>
+    </nav>
+
+
+    <!-- ======================== WELCOME ======================== -->
+    <div class="page active">
+
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">
+            Every interaction where you need something from another person involves three competing goals: getting what you want, keeping the relationship intact, and maintaining your self-respect. Most people sacrifice at least one of those every time. Assertiveness skills give you a structure for holding all three at once.
+        </p>
+        <p class="body-text">
+            Today covers three acronyms. <strong>DEAR MAN</strong> is for getting your objective met, whether that means asking for something or saying no. <strong>GIVE</strong> protects the relationship while you do it. <strong>FAST</strong> protects your self-respect. The order matters: figure out what you want first, then decide how to protect the relationship and yourself while you go after it.
+        </p>
+        <p class="body-text">
+            For people in recovery, assertiveness has a specific weight. Asking for a meal accommodation, setting a boundary about body comments, telling someone what you need without apologizing for needing it: these are not abstract exercises. They are the daily work of staying in recovery when the world does not automatically make room for it.
+        </p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details, all of it is protected. The only exception is safety.</p>
+        </div>
+
+        <div class="callout">
+            <p><strong>You can pass at any point.</strong> No explanation needed. If something doesn't fit right now, say "pass" and we move on.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Check-in</div>
+        <h2><span class="timing">10 to 12 min</span>Bridge questions</h2>
+        <p class="body-text">Share your name, then take these one at a time.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">When you were growing up, what happened when you asked for something you needed?</div>
+                    <div class="step-hint">Think about a specific moment, not a general pattern. What did you learn about asking?</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">Think of the last time you said yes when you wanted to say no. What was the feeling in your body right before you agreed?</div>
+                    <div class="step-hint">Name the location: throat, chest, stomach. The body often registers the capitulation before the mind does.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">If you could go back to one conversation this week and say what you actually meant, which conversation would it be?</div>
+                    <div class="step-hint">You don't have to share the details, just the relationship. Partner, parent, friend, coworker.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">&#8592; Back</button>
+            <button onclick="showPage(1, navBtns[1])">DEAR MAN &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== DEAR MAN ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Objectives effectiveness</div>
+        <h2><span class="timing">15 to 20 min</span>DEAR MAN: getting what you need</h2>
+        <p class="body-text">
+            DEAR MAN is the core assertiveness skill in DBT. It gives you a sequence for making a request or refusing one. The first four letters (DEAR) are about <strong>what you say</strong>. The last three (MAN) are about <strong>how you say it</strong>. Tap each letter to expand.
+        </p>
+
+        <div class="letter-grid">
+            <div class="letter-card active" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">D</div>
+                    <div>
+                        <div class="letter-name">Describe</div>
+                        <div class="letter-brief">State the facts of the situation without judgment</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Start with what actually happened, stripped of interpretation. Not "You always ignore me" but "I texted you three times this week and didn't hear back." The description should be something a camera could verify. When you lead with facts, the other person is less likely to become defensive because you haven't accused them of anything yet.</p>
+                    <div class="aside">In recovery: "The last two times we've eaten together, you've commented on my portion size" is a description. "You're always judging my food" is an interpretation.</div>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">E</div>
+                    <div>
+                        <div class="letter-name">Express</div>
+                        <div class="letter-brief">Say how it makes you feel, using "I" statements</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>After the facts, name your emotional response. "When that happens, I feel dismissed" or "That makes it harder for me to eat comfortably around you." Express is where you own your reaction without blaming the other person for causing it. The distinction matters: "I feel hurt" is an expression. "You hurt me" is an accusation, even if both are true.</p>
+                    <p>People who struggle with assertiveness often skip this step entirely. They jump from the facts straight to the request, leaving the other person with no understanding of why it matters. Your feelings are the bridge between the situation and what you need.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">A</div>
+                    <div>
+                        <div class="letter-name">Assert</div>
+                        <div class="letter-brief">Ask for what you want or say no clearly</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>State your request or refusal directly. "I need you to stop commenting on what I eat" or "I'm not able to cover your shift on Saturday." This is where most people bail. They hint. They soften it until the request disappears. They say "It would be nice if maybe sometimes you could possibly..." instead of "I need you to."</p>
+                    <p>Asserting does not mean being harsh. It means being clear. The other person cannot respond to a request they never actually heard.</p>
+                    <div class="aside">The urge to qualify, hedge, or preemptively apologize is strongest here. Notice it. Say the thing anyway.</div>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">R</div>
+                    <div>
+                        <div class="letter-name">Reinforce</div>
+                        <div class="letter-brief">Explain the positive outcome of getting what you need</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Tell the person what's in it for them, or what the positive consequence will be. "If we can get this figured out, I think we'll both feel less tense at family dinners" or "I'll be able to enjoy our time together instead of dreading it." Reinforcement gives the other person a reason to say yes that goes beyond guilt or obligation.</p>
+                    <p>You can also reinforce by naming what you're willing to do in return. "If you can handle pickup on Tuesdays, I'll take Thursdays." Reciprocity makes the request feel less like a demand.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">M</div>
+                    <div>
+                        <div class="letter-name">Mindful</div>
+                        <div class="letter-brief">Stay focused on your goal, not the other person's deflections</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Keep your attention on what you came to say. When the other person changes the subject, brings up old grievances, or tries to turn it around on you, return to your request. Broken record technique: calmly repeat your point without getting pulled off track.</p>
+                    <p>Mindful also means ignoring attacks. If they say "You're so sensitive" or "Here we go again," you do not have to respond to that. You can acknowledge it ("I hear that you're frustrated") and come right back to the original request. The conversation they want to have and the conversation you need to have are not always the same conversation.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">A</div>
+                    <div>
+                        <div class="letter-name">Appear confident</div>
+                        <div class="letter-brief">Use your voice, posture, and eye contact even when you don't feel it</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Speak at a steady volume. Make eye contact. Don't mumble, trail off, or laugh nervously. Confidence is partly performance, and performing it makes the other person more likely to take you seriously. It also, over time, generates the real thing. The body teaches the brain.</p>
+                    <p>This does not mean being aggressive. It means not undermining your own message with submissive nonverbals. If your words say "I need this to change" and your body says "Please don't be mad at me," the body wins.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">N</div>
+                    <div>
+                        <div class="letter-name">Negotiate</div>
+                        <div class="letter-brief">Be willing to give to get, or offer alternatives</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>If the other person can't give you exactly what you asked for, be prepared to negotiate. "What would work for you?" or "I can be flexible on the timing, but the boundary about comments on my food is not negotiable." Negotiation means you're willing to meet in the middle on the how, while holding firm on the what.</p>
+                    <p>Knowing which parts of your request are negotiable and which are not is something you decide before the conversation, not during it. Walking in with a clear sense of your bottom line makes negotiation possible instead of terrifying.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Clinical note</div>
+            <p>The step where clients most commonly collapse is <strong>Assert</strong>. People-pleasers can describe the situation, express their feelings, and even reinforce, but when it comes time to say the actual request out loud, the sentence dissolves into hedging. In group, practice the Assert step in isolation before running the full sequence.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(0, navBtns[0])">&#8592; Welcome</button>
+            <button onclick="showPage(2, navBtns[2])">GIVE &amp; FAST &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== GIVE & FAST ======================== -->
+    <div class="page">
+
+        <div class="section-label cool">Relationship and self-respect effectiveness</div>
+        <h2><span class="timing">10 to 15 min</span>GIVE and FAST</h2>
+        <p class="body-text">
+            DEAR MAN gets you what you need. GIVE and FAST determine what it costs. GIVE protects the relationship so that being assertive doesn't burn it down. FAST protects your self-respect so that keeping the relationship doesn't require you to disappear.
+        </p>
+        <p class="body-text">
+            Before any assertive conversation, Linehan recommends asking yourself: <strong>What matters most right now?</strong> Getting my objective, keeping the relationship, or maintaining my self-respect? In most situations you can hold all three, but when they conflict, knowing your priority keeps you from losing the one that matters most.
+        </p>
+
+        <h3>GIVE: keeping the relationship</h3>
+
+        <div class="letter-grid">
+            <div class="letter-card cool-card active" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">G</div>
+                    <div>
+                        <div class="letter-name">Gentle</div>
+                        <div class="letter-brief">No attacks, threats, or judgments</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Be direct without being hostile. No name-calling, no guilt trips, no sarcasm disguised as honesty. "I need to talk about what happened at dinner" is gentle. "I can't believe you did that to me again" is not. Gentleness makes the other person able to hear you rather than defend against you.</p>
+                </div>
+            </div>
+
+            <div class="letter-card cool-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">I</div>
+                    <div>
+                        <div class="letter-name">Interested</div>
+                        <div class="letter-brief">Listen to the other person's perspective</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Assertiveness is not a monologue. After you say your piece, listen. Actually listen, without mentally preparing your rebuttal. The other person has a perspective that contains information you need, even if it is not the perspective you wanted. Asking "How do you see this?" after your DEAR MAN is a sign of strength, not weakness.</p>
+                </div>
+            </div>
+
+            <div class="letter-card cool-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">V</div>
+                    <div>
+                        <div class="letter-name">Validate</div>
+                        <div class="letter-brief">Acknowledge the other person's feelings and situation</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>"I understand this is hard to hear" or "I know you weren't trying to hurt me" costs you nothing and changes the emotional temperature of the conversation. Validation does not mean agreement. You can validate someone's feelings while still holding your boundary. "I get that you're frustrated, and I still need this to change" is a complete sentence.</p>
+                </div>
+            </div>
+
+            <div class="letter-card cool-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">E</div>
+                    <div>
+                        <div class="letter-name">Easy manner</div>
+                        <div class="letter-brief">Keep it light where you can</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Not every assertive conversation needs to feel like a summit meeting. Where appropriate, use humor, warmth, or a casual tone to signal that this is a request between two people who care about each other, not an ultimatum. Easy manner makes difficult conversations survivable for both parties.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <h3>FAST: keeping your self-respect</h3>
+
+        <div class="letter-grid">
+            <div class="letter-card active" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">F</div>
+                    <div>
+                        <div class="letter-name">Fair</div>
+                        <div class="letter-brief">To yourself and the other person</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Fairness runs in both directions. Don't ask for more than is reasonable, and don't accept less than you deserve. People who chronically under-assert tend to be scrupulously fair to everyone except themselves. If the standard you apply to your own needs is stricter than the standard you apply to anyone else's, that is not fairness. That is a pattern.</p>
+                    <div class="aside">In recovery: if asking for a meal accommodation feels "unfair" to the people around you, check whether you would judge someone else for making the same request. The gap between those two answers tells you something.</div>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">A</div>
+                    <div>
+                        <div class="letter-name">No unnecessary Apologies</div>
+                        <div class="letter-brief">Don't apologize for having needs</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Apologize when you've done something wrong. Do not apologize for existing, for having an opinion, for needing something, or for taking up space. "Sorry, but could you maybe..." is not assertiveness. It is asking permission to have a need. The apology before the request tells the other person that even you think your need is an imposition.</p>
+                    <p>For people in recovery, the reflex to apologize for food-related needs is especially strong. Asking a restaurant to modify an order, telling a host you need a different option, requesting that a family member stop commenting on what you eat: none of these require an apology. They require a clear, unapologetic sentence.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">S</div>
+                    <div>
+                        <div class="letter-name">Stick to values</div>
+                        <div class="letter-brief">Don't sell out what matters to you to avoid discomfort</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>When the conversation gets hard, the temptation is to abandon what you came to say. "Never mind, it's fine" is the sound of someone abandoning their values under pressure. Before the conversation, identify which parts of your request are non-negotiable because they connect to something you care about. Then hold those, even when the other person pushes back.</p>
+                </div>
+            </div>
+
+            <div class="letter-card" onclick="toggleLetter(this)">
+                <div class="letter-header">
+                    <div class="letter-char">T</div>
+                    <div>
+                        <div class="letter-name">Truthful</div>
+                        <div class="letter-brief">Don't exaggerate, minimize, or lie</div>
+                    </div>
+                </div>
+                <div class="letter-detail">
+                    <p>Say what is true. Don't inflate the problem to justify your feelings, and don't shrink it to make the conversation easier. "This has happened three times" is truthful. "This always happens" is not, and the other person knows it, which gives them grounds to dismiss the whole thing. Precision protects your credibility and your self-respect.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Spend time on the prioritization question. Clients in ED recovery often default to relationship effectiveness (GIVE) at the expense of self-respect (FAST), apologizing for their needs to keep the peace. Name this pattern when you see it in the group. The skill is holding both, not choosing one at the other's expense.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1, navBtns[1])">&#8592; DEAR MAN</button>
+            <button onclick="showPage(3, navBtns[3])">Practice &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== PRACTICE ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 to 20 min</span>Scripting DEAR MAN</h2>
+        <p class="body-text">
+            Read each scenario. Before you tap "Show DEAR MAN," think about what you would say for each step: Describe, Express, Assert, Reinforce. Then compare your version with the sample script. Scenarios are arranged from lower to higher stakes.
+        </p>
+
+        <div class="scenario-stack">
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag green">Low stakes</div>
+                    <p class="scenario-text">You ordered a salad with dressing on the side. It arrives with the dressing already mixed in. Your recovery meal plan requires you to measure your dressing. You need to send it back.</p>
+                </div>
+                <div class="scenario-reveal" id="s0">
+                    <p><strong>D:</strong> "Hi, I ordered this salad with the dressing on the side, and it looks like it came already dressed."</p>
+                    <p><strong>E:</strong> "I need to have the dressing separate for a medical reason, so this one won't work for me."</p>
+                    <p><strong>A:</strong> "Could I get a new one with the dressing in a cup on the side?"</p>
+                    <p><strong>R:</strong> "I really appreciate it. I'll be able to enjoy the meal that way."</p>
+                    <p class="aside">MAN: Stay focused if the server seems annoyed (Mindful). Use a steady, polite voice (Appear confident). If they offer to just scrape the dressing off, say "I'd prefer a fresh one, thank you" (Negotiate from your bottom line).</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s0', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag green">Low stakes</div>
+                    <p class="scenario-text">A friend is consistently 20 to 30 minutes late when you make plans. Last week you waited outside a movie theater for 25 minutes in the cold. You want to address it before it erodes the friendship.</p>
+                </div>
+                <div class="scenario-reveal" id="s1">
+                    <p><strong>D:</strong> "The last three times we've made plans, I've ended up waiting 20 to 30 minutes. Last week I was outside the theater for 25 minutes."</p>
+                    <p><strong>E:</strong> "When that happens, I feel like my time doesn't matter, and I end up frustrated before we even start hanging out."</p>
+                    <p><strong>A:</strong> "I need us to commit to a time and stick to it, or at least text me if you're running late."</p>
+                    <p><strong>R:</strong> "That way I'm not standing around stewing, and we actually get to enjoy the plans we made."</p>
+                    <p class="aside">MAN: If they say "You know I'm always late, that's just how I am," return to the request (Mindful). Don't laugh it off or say "it's fine" if it isn't (Appear confident). You can offer to adjust start times by 15 minutes if that helps (Negotiate).</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s1', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag yellow">Medium stakes</div>
+                    <p class="scenario-text">Your partner makes a joke about your eating at a dinner party: "Watch out, they're on one of their special diets again." Other people laugh. You feel your face get hot. You want to address it later, in private.</p>
+                </div>
+                <div class="scenario-reveal" id="s2">
+                    <p><strong>D:</strong> "At dinner tonight, you made a joke about my eating in front of everyone. You called it a 'special diet.'"</p>
+                    <p><strong>E:</strong> "I felt humiliated. My relationship with food is something I'm working on in treatment, and having it turned into a punchline made me want to disappear."</p>
+                    <p><strong>A:</strong> "I need you to stop making comments about my eating in front of other people. Full stop."</p>
+                    <p><strong>R:</strong> "If I know you're not going to put me on the spot about food, I'll actually want to go to dinners with you instead of dreading them."</p>
+                    <p class="aside">MAN: If they say "It was just a joke," don't get pulled into debating whether it was funny (Mindful). Hold eye contact and keep your voice level (Appear confident). If they ask what they can say, offer an alternative: "You can just say I'm eating what works for me" (Negotiate).</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s2', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag yellow">Medium stakes</div>
+                    <p class="scenario-text">A family member asks, in front of other relatives, "So why are you in therapy? Is something wrong?" You don't want to disclose your treatment, and you don't want to lie.</p>
+                </div>
+                <div class="scenario-reveal" id="s3">
+                    <p><strong>D:</strong> "You just asked me about my therapy in front of everyone."</p>
+                    <p><strong>E:</strong> "That's private to me, and being asked about it publicly puts me in an uncomfortable position."</p>
+                    <p><strong>A:</strong> "I'd rather not discuss my treatment at family gatherings. If you're genuinely curious, I'm open to talking one-on-one sometime."</p>
+                    <p><strong>R:</strong> "That way I can actually be present and enjoy being here instead of feeling like I'm being put on the spot."</p>
+                    <p class="aside">MAN: If they say "I was just asking because I care," validate the intent while holding the boundary (Mindful). Don't over-explain or justify why therapy is private (Appear confident). The one-on-one offer is the negotiation piece: you're not shutting them out, you're redirecting the venue.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s3', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag red">High stakes</div>
+                    <p class="scenario-text">At a family gathering, your parent says, loud enough for others to hear: "You look so much healthier now!" You know they mean you've gained weight. Your recovery depends on not letting this comment dictate the next 48 hours.</p>
+                </div>
+                <div class="scenario-reveal" id="s4">
+                    <p><strong>D:</strong> "You just commented on how I look in front of everyone."</p>
+                    <p><strong>E:</strong> "Comments about my appearance, even positive ones, make it harder for me to stay focused on my recovery. They put my body back at the center of the conversation."</p>
+                    <p><strong>A:</strong> "I need you to stop commenting on my appearance. Not just negative comments. All appearance comments."</p>
+                    <p><strong>R:</strong> "If I don't have to brace for body comments when I walk in the door, I'll actually want to come to these gatherings."</p>
+                    <p class="aside">MAN: If they say "I was complimenting you," don't debate whether it felt like a compliment (Mindful). Your voice matters more than your words here: calm, firm, not pleading (Appear confident). If they genuinely want to acknowledge your progress, offer an alternative: "You could say it's good to see me, or ask about something I'm working on" (Negotiate).</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s4', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag red">High stakes</div>
+                    <p class="scenario-text">A friend invites you to a restaurant you find triggering because of portion sizes and the way food is served. You need to suggest a different place without disclosing the specific reason.</p>
+                </div>
+                <div class="scenario-reveal" id="s5">
+                    <p><strong>D:</strong> "I saw you picked [restaurant name] for Friday. I've been there before and it doesn't work well for me."</p>
+                    <p><strong>E:</strong> "I'd feel a lot more relaxed if we went somewhere else. I want to actually enjoy the evening."</p>
+                    <p><strong>A:</strong> "Can we go to [alternative] instead? The food is good and I'm comfortable there."</p>
+                    <p><strong>R:</strong> "I'll be way better company if I'm not stressed about the restaurant."</p>
+                    <p class="aside">MAN: If they push ("What's wrong with that place?"), you do not owe a medical explanation (Mindful). "It just doesn't work for me" is a complete answer (Appear confident). Having a specific alternative ready is the key negotiation move: you're making it easy to say yes.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('s5', this)">Show DEAR MAN</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="callout warm">
+            <div class="callout-label">Group exercise</div>
+            <p>After reviewing the scenarios, ask for a volunteer to role-play one. The group member chooses a scenario (or brings one of their own), and another member plays the other person. The rest of the group tracks each DEAR MAN step as it happens. Debrief by naming which steps were strongest and which collapsed under pressure.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2, navBtns[2])">&#8592; GIVE &amp; FAST</button>
+            <button onclick="showPage(4, navBtns[4])">Discussion &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== DISCUSSION ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Discussion</div>
+        <h2><span class="timing">10 to 12 min</span>Going deeper</h2>
+        <p class="body-text">Open floor. Take any of these that resonate. You can respond to the prompt directly or build on what someone else says.</p>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Protection</div>
+                <div class="question-text">What does people-pleasing protect you from? And what has it cost you over the past year?</div>
+                <div class="question-note">Reframes people-pleasing as functional rather than pathological. Validate the protection before naming the cost. The dialectic between protection and cost is what makes DEAR MAN necessary rather than optional.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Receiving</div>
+                <div class="question-text">Describe a time someone set a boundary with you that you respected. What made it feel okay to hear?</div>
+                <div class="question-note">Flips the frame. Most answers will name clarity, calm tone, and lack of hostility: exactly the elements of DEAR MAN and GIVE. Use their own answers to build the case for the skills.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Catastrophe</div>
+                <div class="question-text">When you think about saying no to someone, what is the worst-case scenario your mind generates? How often has that worst case actually happened?</div>
+                <div class="question-note">Surfaces the catastrophic thinking that drives avoidance. The gap between the predicted catastrophe and the actual outcome is where motivation lives. Link to the Mindful step: staying focused on your goal rather than being derailed by fear.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Specifics</div>
+                <div class="question-text">Who in your life right now do you most need to use DEAR MAN with? What is the specific request or boundary?</div>
+                <div class="question-note">Moves from abstract to concrete. Push for specificity: not "better boundaries with my mom" but "asking my mom to stop commenting on my portions at Sunday dinner." Offer these as material for the closing commitment.</div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3, navBtns[3])">&#8592; Practice</button>
+            <button onclick="showPage(5, navBtns[5])">Closing &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== CLOSING ======================== -->
+    <div class="page">
+
+        <div class="section-label">This week</div>
+        <h2><span class="timing">5 to 8 min</span>Pick one</h2>
+        <p class="body-text">Choose one assertiveness practice for this week. Not three. One concrete situation where you will use DEAR MAN, GIVE, or FAST.</p>
+
+        <div class="options-grid">
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Script a DEAR MAN</div>
+                <div class="option-desc">Write out all seven steps for a real conversation you need to have</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Say no once without apologizing</div>
+                <div class="option-desc">Decline a request using a clear sentence, no "sorry" attached</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Ask for one thing you need</div>
+                <div class="option-desc">Make a direct request you've been avoiding, at any stakes level</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Set a food boundary</div>
+                <div class="option-desc">Use DEAR MAN with someone about a meal, comment, or eating situation</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Checkout</div>
+        <h2>One sentence</h2>
+        <p class="body-text">
+            Name one thing from today that landed for you, and one concrete thing you're going to do differently this week. Not a goal. A plan. Who, what, when.
+        </p>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Push for specificity. "I'm going to be more assertive" does not count. "I'm going to tell my sister to stop texting me about my weight before our next phone call on Thursday" does. The more concrete the commitment, the more likely the follow-through.</p>
+        </div>
+
+        <div class="footer">
+            <strong>Crisis resources</strong><br>
+            988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong><br>
+            Crisis Text Line: text <strong>HELLO</strong> to 741741
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const pages = document.querySelectorAll('.page');
+    const navBtns = document.querySelectorAll('.nav button');
+
+    function showPage(idx, btn) {
+        pages.forEach(p => p.classList.remove('active'));
+        navBtns.forEach(b => b.classList.remove('active'));
+        pages[idx].classList.add('active');
+        navBtns[idx].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAcc(header) {
+        header.parentElement.classList.toggle('open');
+    }
+
+    function toggleLetter(card) {
+        const wasActive = card.classList.contains('active');
+        card.parentElement.querySelectorAll('.letter-card').forEach(c => c.classList.remove('active'));
+        if (!wasActive) card.classList.add('active');
+    }
+
+    function revealScenario(id, btn) {
+        const panel = document.getElementById(id);
+        panel.classList.add('show');
+        btn.classList.add('revealed');
+        btn.textContent = 'DEAR MAN shown';
+        btn.disabled = true;
+    }
+
+    function selectOption(el) {
+        el.classList.toggle('selected');
+    }
+</script>
+
+</body>
+</html>
